@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Telemed Nabha - Patient App (Prototype)</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body>
+  <header class="app-header">
+  <h1 id="title">Telemed Nabha</h1>
+  <div class="marquee-bar">
+    <marquee behavior="scroll" direction="left" scrollamount="6">
+      Telemedicine app for NABHA
+    </marquee>
+  </div>
+  <div class="lang-select-wrapper">
+    <select id="langSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="pa">ਪੰਜਾਬੀ</option>
+    </select>
+  </div>
+</header>
+  <main class="container">
+    <section class="card">
+      <h2 id="regHeading">Register / Login</h2>
+      <form id="registerForm">
+        <label id="lblName">Name
+          <input id="name" required />
+        </label>
+        <label id="lblPhone">Phone
+          <input id="phone" required />
+        </label>
+        <button type="submit" id="btnRegister">Create ABHA-like ID</button>
+      </form>
+      <p id="abhaText"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="symHeading">Symptom Checker</h2>
+      <textarea id="symptoms" rows="3" placeholder="Describe symptoms..."></textarea>
+      <div class="row">
+        <button id="checkBtn">Check</button>
+        <button id="consultBtn">Video Consult (Jitsi)</button>
+      </div>
+      <div id="symResult" class="result"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="recordsHeading">My Health Records</h2>
+      <form id="recordForm">
+        <input id="recTitle" placeholder="Title (e.g., Fever visit)" required />
+        <textarea id="recNotes" placeholder="Notes..." required></textarea>
+        <button type="submit">Save Record (Offline)</button>
+      </form>
+      <div class="row">
+        <button id="syncBtn">Sync Records</button>
+        <span id="syncStatus"></span>
+      </div>
+      <ul id="recordsList" class="records"></ul>
+    </section>
+
+    <section class="card" id="videoCard" hidden>
+      <h2 id="videoHeading">Video Consultation</h2>
+      <div id="jitsiContainer" class="jitsi"></div>
+      <button id="endCallBtn">End Call</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small id="footerText">Prototype: offline-first telemedicine for Nabha</small>
+  </footer>
+
+  <script src="js/db.js"></script>
+  <script src="js/symptom_checker.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
